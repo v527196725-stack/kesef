@@ -17,7 +17,7 @@
 <meta name="description" content="כסף — אפליקציית תקציב בעברית. מספרים או מצלמים, וכסף מסדר את ההוצאה, מזהיר לפני חריגה ומראה לאן הכסף הולך.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<!-- Google Fonts load only after cookie consent (see script) -->
 <style>
 /* Layout: night-sky fintech. Deep indigo hero and finale with cobalt/violet/cyan glows; light sections in between, each tinted by one category color. Big condensed numbers act as stoppers. */
 :root {
@@ -389,8 +389,73 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 .final-photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); transform: rotate(-2deg); }
 .final-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* shiny coupon */
+.ticket { --c1: #22D3EE; --c2: #7C5CFF; --c3: #FF5C8A; position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 12px; font: 700 16px/1.2 var(--body); letter-spacing: 1.5px; color: #fff; direction: ltr; unicode-bidi: isolate; cursor: pointer; border: 0; overflow: hidden; isolation: isolate; background: linear-gradient(110deg, var(--c2), var(--c3) 45%, var(--c1)); background-size: 220% 100%; animation: hue 6s ease-in-out infinite; box-shadow: 0 0 0 2px rgba(255,255,255,.55) inset, 0 8px 26px -6px rgba(255,92,138,.75), 0 0 22px rgba(124,92,255,.55); }
+.ticket::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.75) 48%, transparent 66%); transform: translateX(-120%); animation: shine 2.6s ease-in-out infinite; }
+.ticket::after { content: ""; position: absolute; inset: 3px; border-radius: 9px; border: 1.5px dashed rgba(255,255,255,.7); pointer-events: none; }
+.ticket .spark { position: absolute; width: 8px; height: 8px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 1.8s ease-in-out infinite; }
+.ticket .s1 { top: 3px; left: 8px; } .ticket .s2 { bottom: 4px; right: 10px; animation-delay: .6s; width: 6px; height: 6px; } .ticket .s3 { top: 6px; right: 34%; animation-delay: 1.2s; width: 5px; height: 5px; }
+.ticket .copy-hint { font-size: 11px; font-weight: 600; letter-spacing: 0; opacity: .9; background: rgba(13,16,48,.35); border-radius: 6px; padding: 1px 6px; }
+.ticket.big { font-size: 24px; padding: 12px 22px; border-radius: 16px; letter-spacing: 3px; }
+.ticket.big::after { border-radius: 12px; }
+.ticket:hover { transform: translateY(-1px) scale(1.02); }
+.ticket:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes shine { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
+@keyframes hue { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.copied-toast { position: fixed; z-index: 60; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--night); color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.offer-ticket { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* contact */
+.contact-band { background: var(--cobalt-soft); }
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: start; }
+.contact-card { background: var(--sheet); border-radius: 24px; padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.contact-card h3 { font-size: 22px; }
+.contact-card p { color: var(--ink-2); }
+.wa { display: inline-flex; align-items: center; gap: 10px; justify-content: center; min-height: 56px; padding: 0 22px; border-radius: 16px; background: #1FAF5A; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; box-shadow: 0 12px 26px -12px rgba(31,175,90,.8); border: 0; cursor: pointer; font-family: var(--body); }
+.wa:hover { filter: brightness(1.05); }
+.wa svg { width: 24px; height: 24px; }
+.phone-text { font-size: 15px; color: var(--ink-2); }
+.phone-text .num { font-weight: 700; color: var(--ink); }
+.form { display: grid; gap: 14px; }
+.form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.form input, .form textarea, .form select { font: 400 16px var(--body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.form textarea { min-height: 120px; resize: vertical; }
+.form input:focus, .form textarea:focus, .form select:focus { outline: none; border-color: var(--violet); }
+.form .err { color: var(--out); font-size: 14px; min-height: 1.2em; }
+.form .agree { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink-2); font-size: 14px; }
+.form .agree input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--violet); }
+
+/* privacy policy */
+.policy { max-width: 880px; }
+.policy details { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding-inline: 22px; }
+.policy summary { cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.policy summary::-webkit-details-marker { display: none; }
+.policy summary::after { content: "+"; width: 32px; height: 32px; border-radius: 50%; background: var(--violet-soft); color: var(--violet); display: grid; place-items: center; font-size: 22px; flex: none; }
+.policy details[open] summary::after { content: "–"; }
+.policy .body { display: grid; gap: 14px; padding-bottom: 24px; color: var(--ink-2); font-size: 16px; }
+.policy h4 { margin: 6px 0 0; color: var(--ink); font-size: 17px; }
+.policy ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+
+/* cookie consent */
+.consent-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(8,10,30,.55); backdrop-filter: blur(3px); display: grid; align-items: end; justify-items: center; padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.consent { width: min(720px, 100%); background: var(--sheet); color: var(--ink); border-radius: 24px; padding: 24px; display: grid; gap: 14px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); direction: rtl; text-align: right; }
+.consent h2 { font-size: 21px; font-family: var(--body); }
+.consent p { color: var(--ink-2); font-size: 15px; }
+.consent .opts { display: grid; gap: 8px; font-size: 14px; }
+.consent .opts label { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border-radius: 12px; padding: 10px 12px; }
+.consent .opts input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--violet); flex: none; }
+.consent .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent button { font: 700 15px var(--body); border-radius: 12px; min-height: 48px; padding: 0 18px; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); flex: 1 1 160px; }
+.consent button.accept { background: var(--grad); color: #fff; border: 0; }
+.consent a { color: var(--violet); font-weight: 600; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
 /* responsive */
 @media (max-width: 980px) {
+  .contact { grid-template-columns: 1fr; }
   .final .wrap.split { grid-template-columns: 1fr; }
   .moments-grid { grid-template-columns: 1fr 1fr; }
   .moment:first-child { grid-column: span 2; grid-row: auto; min-height: 340px; }
@@ -426,6 +491,8 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
   .banner { aspect-ratio: 4 / 3; }
   .banner figcaption { max-width: none; inset: auto 12px 12px 12px; }
   .promo .wrap { font-size: 13px; gap: 6px 12px; }
+  .form .row2 { grid-template-columns: 1fr; }
+  .ticket.big { font-size: 20px; }
   .final .stopper b { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -443,7 +510,7 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
   <div class="promo" id="promo" role="region" aria-label="מבצע השקה">
     <div class="wrap">
       <span>🚀 <b>מבצע השקה:</b> מנוי שנתי ב־<b class="num">₪199</b> במקום <s class="num">₪249</s></span>
-      <span>קוד <span class="code">KESEF199</span></span>
+      <span>קוד <button type="button" class="ticket js-copy" data-code="KESEF199" aria-label="העתקת קוד הקופון KESEF199"><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>KESEF199</button></span>
       <span>נגמר בעוד <span class="clock js-clock" aria-live="off"></span></span>
       <a class="go-offer js-offer" href="#">לקבלת המחיר</a>
     </div>
@@ -459,6 +526,7 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
       <a href="#couple">בזוג</a>
       <a href="#pricing">מחירים</a>
       <a href="#faq">שאלות</a>
+      <a href="#contact">צור קשר</a>
     </nav>
     <a class="btn js-store-ios" href="#">התחילו בחינם</a>
   </div>
@@ -780,7 +848,9 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
         <div class="amount num"><span id="yearPrice">₪249</span><span class="was" id="yearWas" hidden>₪249</span> <small>לשנה</small></div>
         <p class="fine" id="yearFine">בערך ₪20.75 לחודש, חיסכון של כ־28% מהחודשי</p>
         <div class="offer" id="yearOffer" hidden>
-          <p>🚀 מחיר השקה לשנה הראשונה עם הקוד <span class="code num" style="font-weight:700">KESEF199</span>. ההטבה נגמרת בעוד:</p>
+          <p>🚀 מחיר השקה לשנה הראשונה עם הקוד:</p>
+          <div class="offer-ticket"><button type="button" class="ticket big js-copy" data-code="KESEF199" aria-label="העתקת קוד הקופון KESEF199"><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>KESEF199 <span class="copy-hint">העתקה</span></button></div>
+          <p>ההטבה נגמרת בעוד:</p>
           <span class="clock js-clock"></span>
         </div>
         <ul>
@@ -824,6 +894,76 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
   </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact" class="contact-band" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="contact-title">יש שאלה? דברו איתנו</h2>
+      <p>על האפליקציה, על המבצע או על כל דבר אחר. עונים בוואטסאפ.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-card">
+        <h3>הכי מהר: וואטסאפ</h3>
+        <p>לחיצה אחת פותחת שיחה איתנו, עם הודעה מוכנה.</p>
+        <a class="wa js-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          שליחת הודעה בוואטסאפ
+        </a>
+        <p class="phone-text">או במספר <span class="num">053-4715988</span></p>
+      </div>
+      <form class="contact-card form" id="contactForm" novalidate>
+        <h3>השאירו הודעה</h3>
+        <div class="row2">
+          <label for="cfName">שם<input id="cfName" name="name" autocomplete="name" required></label>
+          <label for="cfTopic">נושא
+            <select id="cfTopic" name="topic">
+              <option>שאלה על האפליקציה</option>
+              <option>מבצע ההשקה</option>
+              <option>מנוי ותשלום</option>
+              <option>שיתוף פעולה</option>
+              <option>אחר</option>
+            </select>
+          </label>
+        </div>
+        <label for="cfMsg">ההודעה<textarea id="cfMsg" name="message" required></textarea></label>
+        <label class="agree" for="cfAgree"><input id="cfAgree" type="checkbox" required><span>קראתי ואני מסכים/ה ל<a href="#privacy-policy">מדיניות הפרטיות</a>. ההודעה תישלח דרך וואטסאפ.</span></label>
+        <p class="err" id="cfErr" role="alert"></p>
+        <button class="wa" type="submit">שליחה בוואטסאפ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy-policy" aria-labelledby="policy-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="policy-title">פרטיות ועוגיות</h2></div>
+    <div class="policy">
+      <details id="policyDetails">
+        <summary>מדיניות הפרטיות של הדף</summary>
+        <div class="body">
+          <p>מדיניות זו חלה על דף הנחיתה של אפליקציית כסף. השימוש באפליקציה עצמה כפוף ל<a href="https://minty-insight-pro.lovable.app/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של האפליקציה</a>.</p>
+          <h4>איזה מידע נאסף בדף</h4>
+          <ul>
+            <li>הדף לא מפעיל כלי מעקב, פרסום או ניתוח סטטיסטי, ואינו אוסף פרטים מזהים.</li>
+            <li>הבחירה שלכם לגבי עוגיות נשמרת בדפדפן שלכם בלבד (באחסון המקומי), כדי שלא נשאל שוב.</li>
+            <li>טופס יצירת הקשר לא שומר דבר אצלנו. הוא פותח את וואטסאפ עם ההודעה שכתבתם, וההודעה נשלחת רק אם תלחצו "שליחה" בוואטסאפ.</li>
+          </ul>
+          <h4>שירותים של צד שלישי</h4>
+          <ul>
+            <li><b>גופנים של Google Fonts:</b> נטענים רק אם בחרתם "אישור הכל". בטעינה הדפדפן שלכם פונה לשרתי Google, שעשויים לקבל את כתובת ה־IP שלכם. אם בחרתם "רק הכרחיות", הדף משתמש בגופנים שכבר מותקנים במכשיר.</li>
+            <li><b>וואטסאפ:</b> אם תפנו אלינו בוואטסאפ, המידע שתשלחו כפוף גם למדיניות הפרטיות של וואטסאפ.</li>
+            <li><b>אחסון הדף:</b> הדף מאוחסן ב־GitHub Pages, שעשוי לרשום נתוני גישה טכניים כמו כתובת IP לצורכי אבטחה.</li>
+          </ul>
+          <h4>הזכויות שלכם</h4>
+          <p>אפשר לשנות את הבחירה לגבי עוגיות בכל רגע דרך "הגדרות עוגיות" בתחתית הדף. לשאלות, לבקשות עיון או מחיקה של מידע שמסרתם לנו, פנו אלינו בוואטסאפ במספר 053-4715988.</p>
+          <p class="fine">עודכן לאחרונה: נובמבר 2026.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- FINAL CTA -->
 <section class="final night" aria-labelledby="final-title">
   <span class="glow g1" aria-hidden="true"></span>
@@ -856,9 +996,11 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="https://minty-insight-pro.lovable.app/privacy">מדיניות פרטיות</a>
-      <a href="https://minty-insight-pro.lovable.app/support">תמיכה</a>
-      <a href="https://minty-insight-pro.lovable.app/auth">כניסה מהדפדפן</a>
+      <a href="#privacy-policy" class="js-open-policy">מדיניות הפרטיות של הדף</a>
+      <a href="https://minty-insight-pro.lovable.app/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של האפליקציה</a>
+      <button type="button" class="linklike js-cookie-settings">הגדרות עוגיות</button>
+      <a href="#contact">צור קשר</a>
+      <a href="https://minty-insight-pro.lovable.app/auth" target="_blank" rel="noopener">כניסה מהדפדפן</a>
     </div>
     <p>התובנות וההמלצות באפליקציה מסייעות בארגון וניתוח המידע שהזנתם, ואינן ייעוץ פיננסי, השקעות, מס או אשראי מקצועי.</p>
   </div>
@@ -873,7 +1015,108 @@ footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
 
 </div>
 
+<div class="copied-toast" id="copiedToast" role="status" aria-live="polite">הקוד הועתק ✓</div>
+<button type="button" id="backToConsent" hidden style="position:fixed;z-index:65;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:700 15px var(--body);box-shadow:0 14px 30px -10px rgba(124,92,255,.8);cursor:pointer">סיימתי לקרוא, חזרה לבחירת העוגיות</button>
+
+<div class="consent-backdrop" id="consent" hidden>
+  <div class="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <h2 id="consentTitle">🍪 לפני שממשיכים</h2>
+    <p>הדף משתמש באחסון מקומי בדפדפן כדי לזכור את הבחירה שלכם, ויכול לטעון גופנים מ־Google Fonts. אין בדף כלי מעקב או פרסום. נא לבחור כדי להמשיך. פרטים ב<a href="#privacy-policy" class="js-open-policy">מדיניות הפרטיות</a>.</p>
+    <div class="opts">
+      <label for="ckNeeded"><input id="ckNeeded" type="checkbox" checked disabled><span><b>הכרחיות</b> · שמירת הבחירה שלכם. תמיד פעיל.</span></label>
+      <label for="ckFonts"><input id="ckFonts" type="checkbox" checked><span><b>גופנים חיצוניים</b> · טעינת גופנים מ־Google Fonts לתצוגה המלאה של הדף.</span></label>
+    </div>
+    <div class="actions">
+      <button type="button" class="accept" id="ckAll">אישור הכל</button>
+      <button type="button" id="ckSave">שמירת הבחירה</button>
+      <button type="button" id="ckMin">רק הכרחיות</button>
+    </div>
+  </div>
+</div>
+
 <script>
+/* Cookie consent: a choice is required before using the page. Google Fonts load only with consent. */
+(function () {
+  const KEY = "kesef.consent.v1";
+  const box = document.getElementById("consent");
+  const fontsBox = document.getElementById("ckFonts");
+  let fontsLoaded = false;
+  function loadFonts() {
+    if (fontsLoaded) return; fontsLoaded = true;
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap";
+    document.head.appendChild(l);
+  }
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } }
+  function save(fonts) {
+    const v = { fonts: !!fonts, at: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {}
+    if (fonts) loadFonts();
+    box.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function open() {
+    const v = read(); fontsBox.checked = v ? v.fonts : true;
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("ckAll").focus();
+  }
+  document.getElementById("ckAll").addEventListener("click", () => save(true));
+  document.getElementById("ckMin").addEventListener("click", () => save(false));
+  document.getElementById("ckSave").addEventListener("click", () => save(fontsBox.checked));
+  document.querySelectorAll(".js-cookie-settings").forEach(b => b.addEventListener("click", open));
+  window.kesefConsent = { open, pending: () => !read() };
+  const v = read();
+  if (v) { if (v.fonts) loadFonts(); } else { open(); }
+})();
+
+/* Privacy policy links open the policy */
+document.querySelectorAll(".js-open-policy").forEach(a => a.addEventListener("click", () => {
+  document.getElementById("policyDetails").open = true;
+  const c = document.getElementById("consent");
+  if (!c.hidden) {
+    /* Let people read the policy, then bring them back to the required choice */
+    c.hidden = true; document.body.style.overflow = "";
+    document.getElementById("backToConsent").hidden = false;
+  }
+}));
+document.getElementById("backToConsent").addEventListener("click", e => {
+  e.currentTarget.hidden = true;
+  if (window.kesefConsent && window.kesefConsent.pending()) window.kesefConsent.open();
+});
+
+/* Shiny coupon: click to copy */
+(function () {
+  const toast = document.getElementById("copiedToast");
+  let t;
+  document.querySelectorAll(".js-copy").forEach(b => b.addEventListener("click", async () => {
+    const code = b.dataset.code;
+    try { await navigator.clipboard.writeText(code); toast.textContent = "הקוד " + code + " הועתק ✓"; }
+    catch { toast.textContent = "הקוד: " + code; }
+    toast.classList.add("show"); clearTimeout(t); t = setTimeout(() => toast.classList.remove("show"), 2200);
+  }));
+})();
+
+/* Contact: WhatsApp */
+(function () {
+  const PHONE = "972534715988";
+  const wa = text => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+  document.querySelectorAll(".js-wa").forEach(a => { a.href = wa("היי, הגעתי מדף הנחיתה של כסף ויש לי שאלה:"); });
+  const f = document.getElementById("contactForm");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const err = document.getElementById("cfErr");
+    const name = f.name.value.trim(), msg = f.message.value.trim(), topic = f.topic.value;
+    if (!name || !msg) { err.textContent = "נא למלא שם והודעה."; return; }
+    if (!document.getElementById("cfAgree").checked) { err.textContent = "כדי לשלוח צריך לאשר את מדיניות הפרטיות."; return; }
+    err.textContent = "";
+    const a = document.createElement("a");
+    a.href = wa("שלום, שמי " + name + ".\nנושא: " + topic + "\n\n" + msg); a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+
 /* Store links: update here once the listings are live. */
 const LINKS = {
   ios: "https://apps.apple.com/app/id6839539372",
