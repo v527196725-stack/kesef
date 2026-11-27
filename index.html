@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="כסף – תגידו מה קניתם. כסף יסדר את השאר.">
+<meta property="og:description" content="אפליקציית תקציב בעברית: רישום הוצאה במשפט או בצילום, התראה לפני חריגה ותחזית למינוס. מבצע השקה: שנתי ב־₪199 עד 27.12.">
+<meta property="og:image" content="https://v527196725-stack.github.io/kesef/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://minty-insight-pro.lovable.app/kesef-app-icon-v3-64.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>כסף</title>
+<meta name="description" content="כסף — אפליקציית תקציב בעברית. מספרים או מצלמים, וכסף מסדר את ההוצאה, מזהיר לפני חריגה ומראה לאן הכסף הולך.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: night-sky fintech. Deep indigo hero and finale with cobalt/violet/cyan glows; light sections in between, each tinted by one category color. Big condensed numbers act as stoppers. */
+:root {
+  --paper: #F6F7FC;
+  --sheet: #FFFFFF;
+  --ink: #12152B;
+  --ink-2: #474D66;
+  --ink-3: #7A8099;
+  --line: #E2E5F0;
+  --night: #0D1030;
+  --night-2: #161A45;
+  --cobalt: #3B5BFF;
+  --violet: #7C5CFF;
+  --cyan: #22D3EE;
+  --mint: #2DD4A0;
+  --pink: #FF5C8A;
+  --violet-soft: #EEEAFF;
+  --cyan-soft: #DDF7FC;
+  --mint-soft: #DCF7EE;
+  --pink-soft: #FFE6EE;
+  --cobalt-soft: #E6EBFF;
+  --in: #0E8A62;
+  --out: #E0335E;
+  --grad: linear-gradient(120deg, #3B5BFF 0%, #7C5CFF 55%, #B15CFF 100%);
+  --grad-text: linear-gradient(90deg, #22D3EE 0%, #5EF0C2 100%);
+  --display: "Karantina", "Arial Narrow", "Heebo", sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --wrap: 1140px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B0D22; --sheet: #14173A; --ink: #EEF0FA; --ink-2: #B6BBD6; --ink-3: #868CAB; --line: #262B57;
+    --violet-soft: #1D1A45; --cyan-soft: #0F2A3A; --mint-soft: #0F2A2A; --pink-soft: #321530; --cobalt-soft: #18204D;
+    --in: #4BE0AE; --out: #FF7A9E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B0D22; --sheet: #14173A; --ink: #EEF0FA; --ink-2: #B6BBD6; --ink-3: #868CAB; --line: #262B57;
+  --violet-soft: #1D1A45; --cyan-soft: #0F2A3A; --mint-soft: #0F2A2A; --pink-soft: #321530; --cobalt-soft: #18204D;
+  --in: #4BE0AE; --out: #FF7A9E; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.page { direction: rtl; text-align: right; overflow-x: clip; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.gtext { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; }
+.mark { width: 36px; height: 36px; border-radius: 11px; background: var(--grad); color: #fff; display: grid; place-items: center; }
+.mark svg { width: 19px; height: 19px; }
+.top nav { display: flex; gap: 22px; font-size: 15px; color: var(--ink-2); }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--violet); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--grad); color: #fff; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 8px 20px -8px rgba(124,92,255,.7); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(124,92,255,.8); }
+
+/* store buttons */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store { display: inline-flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 22px; border-radius: 16px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.store:hover { transform: translateY(-3px); }
+.store:active { transform: translateY(1px); }
+.store svg { width: 28px; height: 28px; flex: none; }
+.store small { display: block; font-size: 12px; opacity: .8; line-height: 1.2; }
+.store b { display: block; font-size: 19px; line-height: 1.2; }
+.store.primary { background: #fff; color: var(--night); box-shadow: 0 14px 34px -12px rgba(34,211,238,.65); }
+.store.ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.28); }
+.store.solid { background: var(--grad); color: #fff; box-shadow: 0 14px 30px -12px rgba(124,92,255,.7); }
+.store.dark { background: var(--ink); color: var(--paper); }
+.fine { font-size: 14px; color: var(--ink-3); }
+
+/* dark bands (hero + final) */
+.night { background: var(--night); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+.night .glow { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: -1; }
+.g1 { width: 520px; height: 520px; background: #3B5BFF; opacity: .55; top: -200px; left: -160px; }
+.g2 { width: 420px; height: 420px; background: #7C5CFF; opacity: .5; bottom: -200px; left: 30%; }
+.g3 { width: 300px; height: 300px; background: #22D3EE; opacity: .35; top: 10%; right: -120px; }
+.night .grid-lines { position: absolute; inset: 0; z-index: -1; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+
+/* hero */
+.hero { padding-block: 64px 100px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.hero-copy { display: grid; gap: 26px; min-width: 0; position: relative; }
+.pill { justify-self: start; display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(45,212,160,.25); }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(68px, 10vw, 142px); line-height: .84; letter-spacing: -.5px; }
+.hero h1 span { display: block; }
+.lede { font-size: clamp(18px, 2vw, 21px); color: rgba(255,255,255,.82); max-width: 30em; }
+.hero .fine { color: rgba(255,255,255,.7); }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: rgba(255,255,255,.85); }
+.checks span::before { content: "✓"; color: var(--mint); font-weight: 700; margin-inline-end: 6px; }
+
+/* stopper badge */
+.stopper { position: absolute; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--pink); color: #fff; font-weight: 700; line-height: 1.05; transform: rotate(-12deg); box-shadow: 0 18px 34px -12px rgba(255,92,138,.75); z-index: 3; }
+.stopper::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.55); }
+.stopper b { font-family: var(--display); font-size: 54px; display: block; line-height: .8; }
+.stopper small { font-size: 13px; display: block; }
+.hero .stopper { top: -18px; left: 0; }
+.stopper.spin { animation: wob 3.5s ease-in-out infinite; }
+@keyframes wob { 0%,100% { transform: rotate(-12deg) scale(1); } 50% { transform: rotate(-6deg) scale(1.05); } }
+
+/* ledger demo */
+.demo { position: relative; min-width: 0; }
+.ledger { background: var(--sheet); color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); position: relative; z-index: 1; }
+.ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+.ledger-head p { font-size: 13px; color: var(--ink-3); }
+.ledger-head strong { font-size: 32px; font-weight: 700; }
+.say { margin: 16px 18px 6px; display: flex; gap: 10px; align-items: center; border-radius: 14px; padding: 10px 12px; background: var(--cobalt-soft); }
+.say .mic { width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; flex: none; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(124,92,255,.4); } 50% { box-shadow: 0 0 0 9px rgba(124,92,255,0); } }
+.say .mic svg { width: 16px; height: 16px; }
+.say-text { min-height: 1.6em; font-size: 16px; flex: 1; min-width: 0; font-weight: 500; }
+.say-text::after { content: ""; display: inline-block; width: 2px; height: 1.05em; background: var(--violet); margin-inline-start: 2px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.rows { list-style: none; margin: 0; padding: 6px 0 8px; }
+.row { display: grid; grid-template-columns: 40px 1fr auto; gap: 2px 12px; padding: 11px 20px; border-bottom: 1px solid var(--line); align-items: center; }
+.row:last-child { border-bottom: 0; }
+.ico { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; }
+.row .what { font-weight: 600; }
+.row .meta { grid-column: 2; font-size: 13px; color: var(--ink-3); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tag { border-radius: 6px; padding: 0 7px; font-weight: 600; font-size: 12px; }
+.row .amt { grid-row: 1 / span 2; grid-column: 3; font-weight: 700; font-size: 18px; }
+.amt.out { color: var(--out); } .amt.in { color: var(--in); }
+[data-c="food"] { background: var(--mint-soft); color: var(--in); }
+[data-c="eat"] { background: var(--pink-soft); color: var(--out); }
+[data-c="car"] { background: var(--cyan-soft); color: #0B7F95; }
+[data-c="income"] { background: var(--cobalt-soft); color: var(--cobalt); }
+[data-c="home"] { background: var(--violet-soft); color: var(--violet); }
+.row.new { animation: land .55s cubic-bezier(.2,.8,.2,1); background: var(--violet-soft); transition: background-color 1.6s ease; }
+.row.settled { background: transparent; }
+@keyframes land { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.insight { margin: 4px 18px 18px; padding: 12px 14px; border-radius: 12px; background: var(--mint-soft); font-size: 14px; font-weight: 500; }
+.sticker { position: absolute; z-index: 2; background: rgba(20,23,58,.72); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 10px 14px; box-shadow: 0 18px 34px -14px rgba(0,0,0,.55); font-size: 13px; display: grid; gap: 6px; min-width: 156px; }
+.sticker b { font-size: 15px; }
+.sticker .track { height: 8px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; }
+.sticker .track i { display: block; height: 100%; border-radius: 99px; }
+.st1 { top: -26px; right: -26px; transform: rotate(3deg); }
+.st2 { bottom: -34px; left: 14px; transform: rotate(-3deg); }
+
+/* stats stoppers */
+.stats { background: var(--sheet); border-bottom: 1px solid var(--line); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 30px; }
+.stat { display: grid; gap: 4px; padding-inline: 22px; align-content: start; }
+.stat + .stat { border-inline-start: 1px solid var(--line); }
+.stat .big { font-family: var(--display); font-weight: 700; font-size: clamp(56px, 6.5vw, 84px); line-height: .85; }
+.stat:nth-child(1) .big { color: var(--cobalt); }
+.stat:nth-child(2) .big { color: var(--violet); }
+.stat:nth-child(3) .big { color: var(--pink); }
+.stat:nth-child(4) .big { color: var(--in); }
+.stat p { color: var(--ink-2); font-size: 15px; }
+
+/* sections */
+section { padding-block: 92px; position: relative; }
+.section-head { display: grid; gap: 16px; max-width: 780px; margin-bottom: 44px; }
+.section-head h2 { font-family: var(--display); font-weight: 700; font-size: clamp(52px, 6.8vw, 90px); line-height: .88; }
+.section-head p { font-size: 19px; color: var(--ink-2); }
+
+/* inline CTA strip */
+.cta-strip { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: 22px; background: var(--night); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+.cta-strip::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 10% 50%, rgba(124,92,255,.55), transparent 55%), radial-gradient(circle at 90% 0%, rgba(34,211,238,.35), transparent 50%); z-index: -1; }
+.cta-strip p { font-size: 20px; font-weight: 600; max-width: 30em; }
+.cta-strip p small { display: block; font-size: 14px; font-weight: 400; opacity: .75; }
+.cta-strip .store { min-height: 54px; }
+
+/* pain */
+.pain { background: var(--pink-soft); }
+.pain .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.pain-statement { font-family: var(--display); font-weight: 700; font-size: clamp(60px, 8vw, 112px); line-height: .86; }
+.pain-statement .num { color: var(--out); }
+.pain-body { display: grid; gap: 18px; font-size: 19px; padding-top: 10px; color: var(--ink-2); }
+.pain-body strong { color: var(--ink); }
+.days { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 28px; }
+.days span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink-2); }
+.days span.paid { background: var(--cobalt); color: #fff; }
+.days span.gone { background: var(--pink); color: #fff; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step { border-radius: 24px; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.step:nth-child(1) { background: var(--cobalt-soft); }
+.step:nth-child(2) { background: var(--violet-soft); }
+.step:nth-child(3) { background: var(--cyan-soft); }
+.step .n { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--display); font-size: 40px; font-weight: 700; color: #fff; }
+.step:nth-child(1) .n { background: var(--cobalt); }
+.step:nth-child(2) .n { background: var(--violet); }
+.step:nth-child(3) .n { background: #0FB5CF; }
+.step h3 { font-size: 23px; }
+.step p { color: var(--ink-2); }
+.step .ex { background: var(--sheet); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 500; }
+
+/* features */
+.feat-band { background: var(--sheet); }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.feature { display: grid; grid-template-columns: 52px 1fr; gap: 6px 16px; padding: 22px; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); align-content: start; transition: border-color .2s ease, transform .2s ease; }
+.feature:hover { border-color: var(--violet); transform: translateY(-2px); }
+.feature .fi { grid-row: 1 / span 3; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; }
+.feature h3 { font-size: 20px; }
+.feature p { color: var(--ink-2); font-size: 16px; }
+.feature .plan { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.feature .plan.pro { color: var(--violet); }
+.c-violet { background: var(--violet-soft); } .c-mint { background: var(--mint-soft); } .c-pink { background: var(--pink-soft); } .c-cyan { background: var(--cyan-soft); } .c-cobalt { background: var(--cobalt-soft); }
+
+/* forecast */
+.forecast { background: var(--violet-soft); }
+.forecast .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.chart-card { background: var(--sheet); border-radius: 24px; padding: 22px; min-width: 0; box-shadow: 0 24px 50px -28px rgba(60,30,140,.45); }
+.chart-card svg { width: 100%; height: auto; display: block; }
+.alert { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--pink-soft); margin-top: 14px; font-size: 15px; }
+.alert b { color: var(--out); }
+.list { display: grid; gap: 14px; margin-top: 8px; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; color: var(--ink-2); align-items: start; }
+.list li .dot { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; }
+.list strong { color: var(--ink); }
+
+/* couple */
+.couple-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.couple-col { padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; border-radius: 22px; }
+.couple-col:nth-child(1) { background: var(--cyan-soft); }
+.couple-col:nth-child(2) { background: var(--grad); color: #fff; transform: translateY(-14px); box-shadow: 0 24px 40px -20px rgba(90,70,240,.6); }
+.couple-col:nth-child(3) { background: var(--pink-soft); }
+.couple-col h3 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; }
+.mini { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; border-bottom: 1px dashed color-mix(in srgb, currentColor 22%, transparent); padding-bottom: 8px; }
+.mini:last-child { border-bottom: 0; }
+.mini span:first-child { min-width: 0; }
+.who { font-size: 12px; opacity: .75; display: block; }
+
+/* simulator */
+.sim-band { background: var(--cyan-soft); }
+.sim { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; background: var(--sheet); overflow: hidden; box-shadow: 0 24px 50px -30px rgba(10,90,110,.45); }
+.sim-in { padding: 30px; display: grid; gap: 24px; min-width: 0; }
+.sim-out { padding: 30px; display: grid; gap: 18px; align-content: center; min-width: 0; background: var(--night); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+.sim-out::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(124,92,255,.6), transparent 55%), radial-gradient(circle at 0% 100%, rgba(34,211,238,.4), transparent 50%); z-index: -1; }
+.field { display: grid; gap: 10px; }
+.field label { font-weight: 700; }
+.field .val { font-size: 30px; font-weight: 700; color: var(--violet); }
+input[type="range"] { width: 100%; accent-color: var(--violet); height: 28px; }
+.goal-input { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 14px; padding: 0 14px; background: var(--paper); }
+.goal-input input { border: 0; background: transparent; font: 700 22px var(--body); color: var(--ink); width: 100%; min-height: 52px; direction: ltr; text-align: right; }
+.goal-input input:focus { outline: none; }
+.goal-input:focus-within { border-color: var(--violet); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: 600 14px var(--body); cursor: pointer; transition: transform .12s ease; }
+.chip:hover { transform: translateY(-1px); }
+.chip[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; }
+.big-result { font-family: var(--display); font-weight: 700; font-size: clamp(96px, 12vw, 160px); line-height: .8; }
+.result-label { font-size: 19px; opacity: .9; }
+.bar { height: 12px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--grad-text); width: 0; transition: width .4s ease; border-radius: 99px; }
+.sim-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; flex-wrap: wrap; opacity: .9; }
+
+/* plan 90 */
+.plan-band { background: var(--mint-soft); }
+.plan90 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.plan90 > div { padding: 26px; display: grid; gap: 10px; align-content: start; background: var(--sheet); border-radius: 22px; }
+.plan90 .when { font-family: var(--display); font-size: 46px; line-height: .9; font-weight: 700; }
+.plan90 > div:nth-child(1) .when { color: var(--pink); }
+.plan90 > div:nth-child(2) .when { color: var(--violet); }
+.plan90 > div:nth-child(3) .when { color: var(--in); }
+.plan90 p { color: var(--ink-2); }
+.score { display: flex; gap: 6px; align-items: flex-end; height: 40px; margin-top: 4px; }
+.score i { width: 14px; border-radius: 4px; }
+.quote { margin-top: 28px; padding: 22px 24px; border-radius: 20px; background: var(--sheet); font-size: 19px; max-width: 780px; border-inline-start: 6px solid var(--mint); }
+.quote small { display: block; color: var(--ink-3); font-size: 13px; margin-top: 8px; }
+
+/* privacy */
+.privacy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.privacy-grid > div { padding: 24px; border-radius: 22px; display: grid; gap: 10px; align-content: start; background: var(--sheet); border: 1px solid var(--line); }
+.privacy-grid .pi { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; }
+.privacy-grid h3 { font-size: 19px; }
+.privacy-grid p { color: var(--ink-2); font-size: 15px; }
+
+/* pricing */
+.price-band { background: var(--sheet); }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.price { background: var(--paper); border-radius: 26px; padding: 28px; display: grid; gap: 18px; align-content: start; border: 1px solid var(--line); position: relative; }
+.price.best { background: var(--night); color: #fff; border: 0; transform: translateY(-12px); box-shadow: 0 30px 60px -24px rgba(60,40,200,.7); overflow: visible; isolation: isolate; }
+.price.best::before { content: ""; position: absolute; inset: 0; border-radius: 26px; background: radial-gradient(circle at 100% 0%, rgba(124,92,255,.6), transparent 55%), radial-gradient(circle at 0% 100%, rgba(34,211,238,.35), transparent 50%); z-index: -1; }
+.price .name { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; }
+.badge { font-size: 13px; font-weight: 700; color: #fff; background: var(--pink); border-radius: 999px; padding: 4px 12px; }
+.price .amount { font-family: var(--display); font-weight: 700; font-size: 80px; line-height: .8; }
+.price .amount small { font-family: var(--body); font-size: 16px; font-weight: 500; opacity: .7; }
+.price.best .fine { color: rgba(255,255,255,.78); }
+.price ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.price li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.price li::before { content: "✓"; width: 20px; height: 20px; border-radius: 50%; background: var(--mint); color: #08281E; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 3px; }
+.price li.no { color: var(--ink-3); }
+.price li.no::before { content: "–"; background: var(--line); color: var(--ink-3); }
+.price:not(.best) li { color: var(--ink-2); }
+.price .go { margin-top: 4px; }
+.price .go .store { width: 100%; justify-content: center; min-height: 52px; }
+.price .stopper { width: 104px; height: 104px; top: -40px; left: -18px; }
+.price .stopper b { font-size: 34px; }
+.price .stopper small { font-size: 12px; }
+.price-note { margin-top: 24px; }
+
+/* faq */
+.faq { max-width: 880px; display: grid; gap: 10px; }
+.faq details { background: var(--sheet); border-radius: 18px; border: 1px solid var(--line); padding-inline: 22px; }
+.faq details[open] { border-color: var(--violet); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--violet-soft); color: var(--violet); display: grid; place-items: center; font-size: 22px; transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--grad); color: #fff; }
+.faq details p { padding-bottom: 22px; color: var(--ink-2); max-width: 44em; }
+
+/* final */
+.final { padding-block: 110px; }
+.final .wrap { display: grid; gap: 28px; justify-items: start; }
+.final h2 { font-family: var(--display); font-weight: 700; font-size: clamp(64px, 10vw, 140px); line-height: .84; }
+.final p { font-size: 20px; max-width: 34em; color: rgba(255,255,255,.82); }
+.final .stopper { top: 40px; left: 6%; }
+
+footer { padding-block: 36px 110px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: grid; gap: 14px; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+/* sticky mobile CTA */
+.dock { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(12px); display: none; gap: 10px; align-items: center; transform: translateY(110%); transition: transform .3s ease; }
+.dock.show { transform: none; }
+.dock p { color: #fff; font-size: 13px; line-height: 1.3; flex: 1; min-width: 0; }
+.dock p b { display: block; font-size: 15px; }
+.dock .store { min-height: 46px; padding: 6px 14px; border-radius: 12px; }
+.dock .store b { font-size: 15px; }
+.dock .store small { font-size: 11px; }
+.dock .store svg { width: 22px; height: 22px; }
+
+/* launch offer bar */
+.promo { background: var(--grad); color: #fff; font-size: 14px; }
+.promo .wrap { display: flex; align-items: center; justify-content: center; gap: 10px 18px; flex-wrap: wrap; padding-block: 8px; text-align: center; }
+.promo b { font-weight: 700; }
+.promo s { opacity: .7; }
+.promo .code { font-weight: 700; letter-spacing: .5px; background: rgba(255,255,255,.18); border: 1px dashed rgba(255,255,255,.6); border-radius: 6px; padding: 1px 8px; direction: ltr; unicode-bidi: isolate; }
+.promo a.go-offer { background: #fff; color: var(--night); border-radius: 999px; padding: 4px 14px; font-weight: 700; text-decoration: none; }
+.clock { display: inline-flex; gap: 4px; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.clock span { background: rgba(13,16,48,.55); border-radius: 6px; padding: 1px 6px; min-width: 2.2em; text-align: center; font-weight: 700; }
+.clock span small { font-size: 10px; opacity: .75; margin-inline-start: 2px; font-weight: 500; }
+
+/* offer block in pricing */
+.offer { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+.offer p { font-size: 14px; color: rgba(255,255,255,.85); }
+.offer .clock { font-size: 15px; }
+.offer .clock span { background: rgba(255,255,255,.14); }
+.was { font-family: var(--body); font-size: 22px; font-weight: 600; opacity: .6; text-decoration: line-through; margin-inline-start: 8px; }
+
+/* photos */
+.moments { padding-block: 72px 24px; }
+.moments-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+.moment { position: relative; margin: 0; border-radius: 24px; overflow: hidden; background: var(--night); min-height: 260px; }
+.moment img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.moment figcaption { position: absolute; inset: auto 12px 12px 12px; background: rgba(13,16,48,.72); backdrop-filter: blur(8px); color: #fff; border-radius: 14px; padding: 10px 14px; font-size: 14px; display: grid; gap: 2px; }
+.moment figcaption b { font-size: 16px; }
+.moment:first-child { grid-row: span 2; min-height: 540px; }
+.banner { margin: 0 0 36px; border-radius: 28px; overflow: hidden; position: relative; aspect-ratio: 21 / 8; max-width: 100%; background: var(--night); }
+.banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.banner figcaption { position: absolute; inset: auto 18px 18px auto; background: rgba(13,16,48,.72); backdrop-filter: blur(8px); color: #fff; border-radius: 14px; padding: 10px 16px; font-size: 15px; font-weight: 600; max-width: 70%; }
+.final .wrap.split { grid-template-columns: 1.1fr .9fr; align-items: center; justify-items: stretch; gap: 48px; }
+.final-copy { display: grid; gap: 28px; justify-items: start; min-width: 0; }
+.final-photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); transform: rotate(-2deg); }
+.final-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .final .wrap.split { grid-template-columns: 1fr; }
+  .moments-grid { grid-template-columns: 1fr 1fr; }
+  .moment:first-child { grid-column: span 2; grid-row: auto; min-height: 340px; }
+  .banner { aspect-ratio: 16 / 9; }
+  .hero .wrap, .pain .wrap, .forecast .wrap { grid-template-columns: 1fr; gap: 56px; }
+  .top nav { display: none; }
+  .prices { grid-template-columns: 1fr; gap: 28px; }
+  .price.best { transform: none; }
+  .couple-grid { grid-template-columns: 1fr; }
+  .couple-col:nth-child(2) { transform: none; }
+  .sim { grid-template-columns: 1fr; }
+  .privacy-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats .wrap { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+  .stat:nth-child(3) { border-inline-start: 0; }
+}
+@media (max-width: 720px) {
+  section { padding-block: 68px; }
+  .hero { padding-block: 40px 84px; }
+  .hero .stopper { width: 104px; height: 104px; top: -6px; left: -4px; }
+  .hero .stopper b { font-size: 40px; }
+  .steps, .plan90, .features, .privacy-grid { grid-template-columns: 1fr; }
+  .stores .store { flex: 1 1 100%; justify-content: center; }
+  .top .btn { display: none; }
+  .st1 { right: -4px; top: -36px; }
+  .st2 { left: -4px; bottom: -42px; }
+  .stat { padding-inline: 12px; }
+  .dock { display: flex; }
+  .cta-strip .store { flex: 1 1 100%; justify-content: center; }
+  .final .stopper { top: 18px; left: auto; right: 62%; width: 96px; height: 96px; }
+  .moments-grid { grid-template-columns: 1fr; }
+  .moment:first-child { grid-column: auto; min-height: 300px; }
+  .moment { min-height: 240px; }
+  .banner { aspect-ratio: 4 / 3; }
+  .banner figcaption { max-width: none; inset: auto 12px 12px 12px; }
+  .promo .wrap { font-size: 13px; gap: 6px 12px; }
+  .final .stopper b { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="page" dir="rtl" lang="he">
+
+<header class="top">
+  <div class="promo" id="promo" role="region" aria-label="מבצע השקה">
+    <div class="wrap">
+      <span>🚀 <b>מבצע השקה:</b> מנוי שנתי ב־<b class="num">₪199</b> במקום <s class="num">₪249</s></span>
+      <span>קוד <span class="code">KESEF199</span></span>
+      <span>נגמר בעוד <span class="clock js-clock" aria-live="off"></span></span>
+      <a class="go-offer js-offer" href="#">לקבלת המחיר</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="כסף, לראש הדף">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+      כסף
+    </a>
+    <nav aria-label="ניווט בדף">
+      <a href="#how">איך זה עובד</a>
+      <a href="#forecast">תחזית</a>
+      <a href="#couple">בזוג</a>
+      <a href="#pricing">מחירים</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <a class="btn js-store-ios" href="#">התחילו בחינם</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero night" id="hero">
+  <span class="glow g1" aria-hidden="true"></span>
+  <span class="glow g2" aria-hidden="true"></span>
+  <span class="glow g3" aria-hidden="true"></span>
+  <span class="grid-lines" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="pill"><i aria-hidden="true"></i>אפליקציית תקציב בעברית</span>
+      <h1><span>תגידו מה קניתם.</span><span class="gtext">כסף יסדר את השאר.</span></h1>
+      <p class="lede">רושמים הוצאה במשפט אחד או בצילום קבלה. כסף מסדר אותה בקטגוריה, מזהיר לפני שאתם חורגים, ומראה לכם סוף סוף לאן הכסף הולך.</p>
+      <div class="stores">
+        <a class="store primary js-store-ios" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          <span><small>הורדה חינם לאייפון</small><b>App Store</b></span>
+        </a>
+        <a class="store ghost js-store-android" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v6M19 10v6M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M8 6.5 6.5 4.5M16 6.5l1.5-2M7 9a5 5 0 0 1 10 0"/></svg>
+          <span><small>התקנה חינם לאנדרואיד</small><b>Android</b></span>
+        </a>
+      </div>
+      <div class="checks"><span>חינם להתחלה</span><span>30 יום פרימיום לניסיון</span><span>עברית מלאה ושקלים</span></div>
+    </div>
+
+    <div class="demo">
+      <div class="stopper spin" aria-hidden="true"><span><b class="num">30</b><small>יום פרימיום<br>חינם</small></span></div>
+      <div class="sticker st1" aria-hidden="true">
+        <span>תקציב מזון</span>
+        <b class="num">82%</b>
+        <span class="track"><i style="width:82%;background:linear-gradient(90deg,#22D3EE,#2DD4A0)"></i></span>
+      </div>
+      <div class="ledger" aria-label="הדגמה: הוצאה שנרשמת ממשפט">
+        <div class="ledger-head">
+          <div><p>נובמבר · יתרה החודש</p><strong class="num">₪6,318</strong></div>
+          <p>דוגמה</p>
+        </div>
+        <div class="say" aria-hidden="true">
+          <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span class="say-text" id="sayText">קניתי בסופר ב־230 שקל באשראי</span>
+        </div>
+        <ul class="rows" id="rows" aria-live="polite">
+          <li class="row"><span class="ico" data-c="food">🛒</span><span class="what">סופר</span><span class="amt out num">−₪230</span><span class="meta"><span class="tag" data-c="food">מזון</span><span>אשראי</span><span>היום</span></span></li>
+          <li class="row"><span class="ico" data-c="income">💼</span><span class="what">משכורת</span><span class="amt in num">+₪12,400</span><span class="meta"><span class="tag" data-c="income">הכנסה</span><span>העברה</span><span>10.11</span></span></li>
+          <li class="row"><span class="ico" data-c="car">⛽</span><span class="what">דלק</span><span class="amt out num">−₪420</span><span class="meta"><span class="tag" data-c="car">רכב</span><span>אשראי</span><span>8.11</span></span></li>
+        </ul>
+        <p class="insight" id="insight">נשארו לכם ₪1,270 בתקציב המזון לחודש הזה.</p>
+      </div>
+      <div class="sticker st2" aria-hidden="true">
+        <span>חיסכון לחופשה</span>
+        <b class="num">₪7,680 / ₪12,000</b>
+        <span class="track"><i style="width:64%;background:linear-gradient(90deg,#7C5CFF,#FF5C8A)"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" aria-label="כסף במספרים">
+  <div class="wrap">
+    <div class="stat"><span class="big num" data-count="1">1</span><p>משפט אחד, וההוצאה רשומה בקטגוריה הנכונה</p></div>
+    <div class="stat"><span class="big num" data-count="30" data-suffix="″">30″</span><p>שניות להבין מהדשבורד לאן הלך הכסף החודש</p></div>
+    <div class="stat"><span class="big num" data-count="30">30</span><p>ימים של כל יכולות הפרימיום, לניסיון</p></div>
+    <div class="stat"><span class="big num" data-count="0" data-prefix="₪">₪0</span><p>כדי להתחיל. מסלול חינמי ללא הגבלת זמן</p></div>
+  </div>
+</div>
+
+<!-- MOMENTS -->
+<section class="moments" aria-labelledby="moments-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="moments-title">רושמים ברגע שזה קורה</h2>
+      <p>בקופה, באוטו או על הקפה של הבוקר. שנייה אחת, וההוצאה כבר במקום.</p>
+    </div>
+    <div class="moments-grid">
+      <figure class="moment"><img src="img/receipt.webp" alt="אישה בקופה בסופר מצלמת קבלה בטלפון" loading="lazy" width="1000" height="753"><figcaption><b>📸 מצלמים את הקבלה</b>הסכום, החנות והקטגוריה מתמלאים לבד</figcaption></figure>
+      <figure class="moment"><img src="img/car.webp" alt="גבר באוטו מקליט הודעה קולית בטלפון" loading="lazy" width="1000" height="753"><figcaption><b>🎙️ ״דלק 320 באשראי״</b>אומרים את זה בקול, וזה רשום</figcaption></figure>
+      <figure class="moment"><img src="img/cafe.webp" alt="ידיים מחזיקות טלפון ליד קפה ומאפה" loading="lazy" width="1000" height="753"><figcaption><b>☕ ״קפה ומאפה 34 בביט״</b>משפט אחד ליד השולחן</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain" aria-labelledby="pain-title">
+  <div class="wrap">
+    <div>
+      <h2 class="pain-statement" id="pain-title">המשכורת נכנסת ב־<span class="num">10</span>.<br>ב־<span class="num">20</span> כבר אין.</h2>
+      <div class="days" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="paid">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="gone">20</span><span class="gone">21</span><span class="gone">22</span><span class="gone">23</span><span class="gone">24</span><span class="gone">25</span><span class="gone">26</span><span class="gone">27</span><span class="gone">28</span><span class="gone">29</span><span class="gone">30</span>
+      </div>
+    </div>
+    <div class="pain-body">
+      <p>ובאמצע יש שורה של חיובים שאתם לא זוכרים שעשיתם. אפליקציית הבנק מראה רשימה, לא תשובה. האקסל שפתחתם בינואר נשאר ריק מפברואר.</p>
+      <p><strong>למה זה לא מחזיק?</strong> כי לרשום הוצאה לוקח יותר זמן מלהוציא אותה. אז מפסיקים, והמינוס מגיע בהפתעה.</p>
+      <p><strong>בכסף זה לוקח משפט אחד.</strong> אומרים, מקלידים או מצלמים, וההוצאה כבר בקטגוריה הנכונה.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="how-title">שלושה צעדים, ואתם יודעים איפה אתם עומדים</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n num">1</span><h3>מספרים מה קרה</h3><p>בהקלדה, בקול או בצילום קבלה. אפשר גם לייבא קובץ עסקאות מהבנק או מחברת האשראי.</p><span class="ex">״קפה ומאפה 34 בביט״</span></div>
+      <div class="step"><span class="n num">2</span><h3>כסף מסדר</h3><p>סכום, קטגוריה, בית עסק ואמצעי תשלום מתמלאים לבד. הוא לומד איך אתם אוהבים לסווג.</p><span class="ex">☕ אוכל בחוץ · ביט · −₪34</span></div>
+      <div class="step"><span class="n num">3</span><h3>אתם רואים את התמונה</h3><p>כמה נשאר בכל תקציב, לאן הלך הכסף החודש, ומה צפוי עד סוף החודש.</p><span class="ex">נשארו ₪1,270 בתקציב המזון</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-band" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="feat-title">מה תקבלו ביום הראשון</h2>
+      <p>בלי מונחים פיננסיים ובלי טבלאות. הכל בעברית ובשקלים.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="fi c-cobalt" aria-hidden="true">🎙️</span><h3>רישום במשפט או בצילום</h3><p>מספרים או מצלמים קבלה, והפרטים מתמלאים לבד. רישום שלוקח שניות הוא רישום שבאמת קורה.</p><span class="plan">חינם, במכסת AI</span></div>
+      <div class="feature"><span class="fi c-cyan" aria-hidden="true">📊</span><h3>דשבורד של 30 שניות</h3><p>יתרה, הכנסות, הוצאות ולאן הלך הכסף, במבט אחד. בלי לחפש בתוך דפי חשבון.</p><span class="plan">חינם</span></div>
+      <div class="feature"><span class="fi c-mint" aria-hidden="true">🎯</span><h3>תקציב לכל קטגוריה</h3><p>כמה נוצל, כמה נשאר וכמה ימים נותרו, עם התראה לפני החריגה ולא אחריה.</p><span class="plan">חינם עד 3 תקציבים</span></div>
+      <div class="feature"><span class="fi c-violet" aria-hidden="true">💡</span><h3>תובנה אחרי כל הוצאה</h3><p>״נשארו לכם ₪340 בתקציב המזון״ או ״הוצאתם החודש יותר על אוכל בחוץ״. ככה רואים ערך מהיום הראשון.</p><span class="plan">חינם</span></div>
+      <div class="feature"><span class="fi c-pink" aria-hidden="true">🔁</span><h3>מנויים ששכחתם</h3><p>כסף מזהה חיובים חוזרים, מסמן עליית מחיר וחיובים כפולים. מנוי אחד שתבטלו יכול לכסות את המחיר של כסף.</p><span class="plan pro">פרימיום</span></div>
+      <div class="feature"><span class="fi c-violet" aria-hidden="true">💬</span><h3>עוזר שמכיר את המספרים שלכם</h3><p>שואלים ״לאן אני מוציא הכי הרבה?״ ומקבלים תשובה בעברית פשוטה, לפי הנתונים האמיתיים שלכם.</p><span class="plan">חינם, במכסת AI</span></div>
+      <div class="feature"><span class="fi c-mint" aria-hidden="true">🏖️</span><h3>יעדי חיסכון</h3><p>חופשה, רכב, דירה או קרן חירום. לכל יעד יש מד התקדמות, ותמיד רואים כמה נשאר.</p><span class="plan">חינם</span></div>
+      <div class="feature"><span class="fi c-cyan" aria-hidden="true">📄</span><h3>סיכום לכל תקופה</h3><p>דוח מסודר עם גרפים, וייצוא לאקסל ול־PDF. נוח לבדיקה חודשית או לשיחה עם יועץ.</p><span class="plan">חינם, מתקדם בפרימיום</span></div>
+    </div>
+    <div class="cta-strip">
+      <p>ההוצאה הראשונה שלכם במרחק משפט אחד.<small>הורדה חינם, בלי התחייבות. 30 יום פרימיום לניסיון.</small></p>
+      <div class="stores">
+        <a class="store primary js-store-ios" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>הורדה לאייפון</small><b>App Store</b></span></a>
+        <a class="store ghost js-store-android" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v6M19 10v6M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M8 6.5 6.5 4.5M16 6.5l1.5-2M7 9a5 5 0 0 1 10 0"/></svg><span><small>התקנה לאנדרואיד</small><b>Android</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORECAST -->
+<section id="forecast" class="forecast" aria-labelledby="fc-title">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0">
+      <h2 id="fc-title">תדעו על המינוס לפני שהוא מגיע</h2>
+      <p>כסף מחשב לאן החודש הולך לפי הקצב שלכם, כולל חיובי האשראי שעוד לא ירדו. אם צפויה חריגה, תדעו עליה כשעוד יש זמן לעשות משהו.</p>
+      <ul class="list">
+        <li><span class="dot c-violet" aria-hidden="true">⭐</span><span><strong>ציון כלכלי ורמת סיכון</strong> שמתעדכנים עם כל הוצאה.</span></li>
+        <li><span class="dot c-cyan" aria-hidden="true">📈</span><span><strong>תחזית לסוף החודש,</strong> ל־3 חודשים ולשנה.</span></li>
+        <li><span class="dot c-mint" aria-hidden="true">✅</span><span><strong>המלצות עם סכום,</strong> למשל ״חיסכון של ₪180 בחודש״, ומשימות להיום.</span></li>
+      </ul>
+    </div>
+    <div class="chart-card">
+      <svg viewBox="0 0 520 260" role="img" aria-labelledby="chartTitle">
+        <title id="chartTitle">דוגמה: יתרה צפויה לאורך החודש, יורדת מתחת לאפס סביב ה־24</title>
+        <defs>
+          <linearGradient id="fillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".32"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></linearGradient>
+          <linearGradient id="fillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5C8A" stop-opacity=".28"/><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lineA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+        </defs>
+        <rect x="40" y="190" width="460" height="40" fill="var(--pink-soft)"/>
+        <line x1="40" y1="40" x2="500" y2="40" stroke="var(--line)" stroke-width="1"/>
+        <line x1="40" y1="115" x2="500" y2="115" stroke="var(--line)" stroke-width="1"/>
+        <line x1="40" y1="190" x2="500" y2="190" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="34" y="44" fill="var(--ink-3)" font-size="12" text-anchor="end" font-family="IBM Plex Sans Hebrew, sans-serif">4,000</text>
+        <text x="34" y="119" fill="var(--ink-3)" font-size="12" text-anchor="end" font-family="IBM Plex Sans Hebrew, sans-serif">2,000</text>
+        <text x="34" y="194" fill="var(--ink-3)" font-size="12" text-anchor="end" font-family="IBM Plex Sans Hebrew, sans-serif">0</text>
+        <polygon points="40,62 70,70 100,88 130,96 160,104 190,118 222,126 252,136 252,190 40,190" fill="url(#fillA)"/>
+        <polygon points="252,136 300,150 350,170 400,186 412,190 252,190" fill="url(#fillB)"/>
+        <polyline points="40,62 70,70 100,88 130,96 160,104 190,118 222,126 252,136" fill="none" stroke="url(#lineA)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="252,136 300,150 350,170 400,186 412,190 450,204 500,214" fill="none" stroke="#FF5C8A" stroke-width="3.5" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="252" cy="136" r="6" fill="#7C5CFF" stroke="var(--sheet)" stroke-width="3"/>
+        <circle cx="412" cy="190" r="7" fill="#FF5C8A" stroke="var(--sheet)" stroke-width="3"/>
+        <text x="412" y="172" fill="var(--out)" font-size="13" font-weight="700" text-anchor="middle" font-family="IBM Plex Sans Hebrew, sans-serif">24 לחודש</text>
+        <text x="252" y="122" fill="var(--ink-2)" font-size="12" text-anchor="middle" font-family="IBM Plex Sans Hebrew, sans-serif">היום</text>
+        <text x="40" y="250" fill="var(--ink-3)" font-size="12" text-anchor="middle" font-family="IBM Plex Sans Hebrew, sans-serif">1</text>
+        <text x="252" y="250" fill="var(--ink-3)" font-size="12" text-anchor="middle" font-family="IBM Plex Sans Hebrew, sans-serif">14</text>
+        <text x="500" y="250" fill="var(--ink-3)" font-size="12" text-anchor="middle" font-family="IBM Plex Sans Hebrew, sans-serif">30</text>
+      </svg>
+      <div class="alert" role="note"><span aria-hidden="true">⚠️</span><span><b>לפי הקצב הנוכחי צפוי מינוס ב־24 לחודש.</b> הקטגוריה שהכי משפיעה החודש היא אוכל בחוץ.</span></div>
+      <p class="fine" style="margin-top:10px">המספרים בגרף להמחשה בלבד.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUPLE -->
+<section id="couple" aria-labelledby="couple-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="couple-title">כסף משותף, בלי ויכוחים על מי שילם</h2>
+      <p>לכל אחד חשבון משלו, ולבית יש מרחב משותף. רואים מה אישי, מה משותף ומי רשם כל הוצאה. מצטרפים בהזמנה מאובטחת, ובן או בת הזוג כלולים במנוי בלי תשלום נוסף.</p>
+    </div>
+    <figure class="banner"><img src="img/couple.webp" alt="זוג צעיר על הספה מסתכל יחד בטלפון וצוחק" loading="lazy" width="1000" height="753" style="object-position:50% 35%"><figcaption>כל אחד רואה את שלו, ושניכם רואים את הבית.</figcaption></figure>
+    <div class="couple-grid" aria-label="דוגמה למרחב זוגי">
+      <div class="couple-col"><h3><span class="avatar" style="background:#0FB5CF">ר</span>של רון</h3>
+        <div class="mini"><span>חדר כושר</span><span class="num">−₪189</span></div>
+        <div class="mini"><span>ספרים</span><span class="num">−₪96</span></div>
+      </div>
+      <div class="couple-col"><h3><span class="avatar" style="background:rgba(255,255,255,.22)">🏠</span>של הבית</h3>
+        <div class="mini"><span>שכר דירה<span class="who">נרשם ע״י נועה</span></span><span class="num">−₪5,200</span></div>
+        <div class="mini"><span>סופר<span class="who">נרשם ע״י רון</span></span><span class="num">−₪612</span></div>
+        <div class="mini"><span>חשמל<span class="who">נרשם ע״י נועה</span></span><span class="num">−₪348</span></div>
+      </div>
+      <div class="couple-col"><h3><span class="avatar" style="background:var(--pink)">נ</span>של נועה</h3>
+        <div class="mini"><span>קורס צילום</span><span class="num">−₪450</span></div>
+        <div class="mini"><span>מתנה לאמא</span><span class="num">−₪220</span></div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:16px">דוגמה להמחשה.</p>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="sim-band" aria-labelledby="sim-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sim-title">מתי תגיעו ליעד? תבדקו עכשיו</h2>
+      <p>בכסף יש סימולטור החלטות: מה יקרה אם תחסכו כל חודש, תבטלו מנוי או תקבלו העלאה. הנה טעימה.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-in">
+        <div class="field">
+          <label for="goalName">היעד</label>
+          <div class="chips" role="group" aria-label="בחירת יעד">
+            <button type="button" class="chip" data-goal="12000" aria-pressed="false">🏖️ חופשה</button>
+            <button type="button" class="chip" data-goal="30000" aria-pressed="true">🛟 קרן חירום</button>
+            <button type="button" class="chip" data-goal="60000" aria-pressed="false">🚗 רכב</button>
+            <button type="button" class="chip" data-goal="150000" aria-pressed="false">🔑 הון לדירה</button>
+          </div>
+          <div class="goal-input"><span>₪</span><input id="goalName" type="text" inputmode="numeric" value="30,000" aria-label="סכום היעד בשקלים"></div>
+        </div>
+        <div class="field">
+          <label for="save">כמה תחסכו בחודש</label>
+          <span class="val num" id="saveVal">₪1,000</span>
+          <input id="save" type="range" min="100" max="5000" step="50" value="1000">
+        </div>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <span class="big-result num gtext" id="months">30</span>
+        <p class="result-label" id="monthsLabel">חודשים עד היעד, בערך שנתיים וחצי.</p>
+        <div class="bar" aria-hidden="true"><i id="yearBar"></i></div>
+        <div class="sim-foot"><span>בשנה תחסכו <b class="num" id="perYear">₪12,000</b></span><span id="yearPct">40% מהיעד בשנה הראשונה</span></div>
+      </div>
+    </div>
+    <div class="cta-strip">
+      <p>רוצים לראות את זה על המספרים שלכם?<small>בכסף הסימולטור עובד על ההכנסות וההוצאות האמיתיות שלכם.</small></p>
+      <div class="stores">
+        <a class="store primary js-store-ios" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>הורדה לאייפון</small><b>App Store</b></span></a>
+        <a class="store ghost js-store-android" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v6M19 10v6M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M8 6.5 6.5 4.5M16 6.5l1.5-2M7 9a5 5 0 0 1 10 0"/></svg><span><small>התקנה לאנדרואיד</small><b>Android</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 90 DAYS -->
+<section class="plan-band" aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="plan-title">במינוס? יש תוכנית ל־90 יום</h2>
+      <p>עונים על שאלון קצר ומקבלים אבחון בשפה פשוטה, בלי שיפוטיות. משם יוצאים לדרך: משימה קטנה בכל שבוע, וציון שעולה כשמתקדמים.</p>
+    </div>
+    <figure class="banner"><img src="img/evening.webp" alt="אישה ליד חלון בערב מסתכלת בטלפון ברוגע" loading="lazy" width="1000" height="753" style="object-position:50% 40%"><figcaption>המטרה: ערב שקט, בלי הפתעות בחשבון.</figcaption></figure>
+    <div class="plan90">
+      <div><span class="when">שבוע 1</span><p>אבחון: כמה מההכנסה הולך להוצאות, מה המרווח הפנוי, וכמה חודשים קרן החירום מכסה.</p>
+        <div class="score" aria-hidden="true"><i style="height:30%;background:var(--pink)"></i><i style="height:22%;background:var(--pink)"></i><i style="height:35%;background:var(--pink)"></i></div></div>
+      <div><span class="when">חודש 1</span><p>משימות שבועיות קטנות, כמו תקרת הוצאה לקטגוריה שחורגת או הוראת קבע קטנה לחיסכון ביום המשכורת.</p>
+        <div class="score" aria-hidden="true"><i style="height:38%;background:var(--violet)"></i><i style="height:50%;background:var(--violet)"></i><i style="height:58%;background:var(--violet)"></i></div></div>
+      <div><span class="when">יום 90</span><p>ציון כלכלי שהשתפר, הרגלים שנשארים, ותמונה ברורה של לאן ממשיכים.</p>
+        <div class="score" aria-hidden="true"><i style="height:66%;background:var(--mint)"></i><i style="height:80%;background:var(--mint)"></i><i style="height:96%;background:var(--mint)"></i></div></div>
+    </div>
+    <div class="quote">״נכון להיום, 72% מההכנסה שלכם הולכים להוצאות. יש מרווח סביר להוצאות בלתי צפויות ולחיסכון.״<small>כך נראה משפט מתוך האבחון. המספרים אצלכם יהיו שלכם.</small></div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section aria-labelledby="priv-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="priv-title">המידע שלכם נשאר שלכם</h2>
+    </div>
+    <div class="privacy-grid">
+      <div><span class="pi c-cobalt" aria-hidden="true">🔒</span><h3>רק אתם רואים</h3><p>כל משתמש רואה רק את המידע שלו. בזוג, כל אחד בוחר מה עובר למרחב המשותף.</p></div>
+      <div><span class="pi c-pink" aria-hidden="true">🚫</span><h3>לא מוכרים מידע</h3><p>לא לבנקים, לא למפרסמים, לא לאף אחד.</p></div>
+      <div><span class="pi c-violet" aria-hidden="true">🤝</span><h3>AI רק באישור שלכם</h3><p>קריאת קבלות ורישום במשפט חופשי פועלים רק אחרי שאישרתם בהגדרות הפרטיות.</p></div>
+      <div><span class="pi c-mint" aria-hidden="true">🗑️</span><h3>מחיקה בלחיצה</h3><p>מוחקים את החשבון ואת כל הנתונים מההגדרות. באייפון אפשר גם לנעול ב־Face ID.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="price-band" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="price-title">מתחילים בחינם</h2>
+      <p>כל משתמש חדש מקבל 30 יום של כל יכולות הפרימיום לניסיון. אחר כך בוחרים.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div class="name">חינם</div>
+        <div class="amount num">₪0</div>
+        <ul>
+          <li>מעקב הכנסות והוצאות ללא הגבלה</li>
+          <li>עד 3 תקציבים ויעדי חיסכון</li>
+          <li>גרפים ודוחות בסיסיים</li>
+          <li>10 פעולות AI בחודש, כולל רישום במשפט ועוזר</li>
+          <li class="no">יועץ, תחזיות ומסלול 90 יום</li>
+        </ul>
+        <div class="go"><a class="store dark js-store-ios" href="#"><span><b>התחילו בחינם</b></span></a></div>
+      </div>
+      <div class="price best">
+        <div class="stopper" aria-hidden="true"><span><small>פחות מ־</small><b class="num" id="perDay">70</b><small>אג׳ ביום</small></span></div>
+        <div class="name">שנתי <span class="badge" id="yearBadge">המשתלם ביותר</span></div>
+        <div class="amount num"><span id="yearPrice">₪249</span><span class="was" id="yearWas" hidden>₪249</span> <small>לשנה</small></div>
+        <p class="fine" id="yearFine">בערך ₪20.75 לחודש, חיסכון של כ־28% מהחודשי</p>
+        <div class="offer" id="yearOffer" hidden>
+          <p>🚀 מחיר השקה לשנה הראשונה עם הקוד <span class="code num" style="font-weight:700">KESEF199</span>. ההטבה נגמרת בעוד:</p>
+          <span class="clock js-clock"></span>
+        </div>
+        <ul>
+          <li>תקציבים ללא הגבלה</li>
+          <li>400 פעולות AI בחודש</li>
+          <li>יועץ אישי, תחזיות וסימולטור החלטות</li>
+          <li>מסלול אישי ל־90 יום</li>
+          <li>זיהוי מנויים, חיובים כפולים ועליות מחיר</li>
+          <li>ניהול בזוג, בן או בת הזוג כלולים</li>
+        </ul>
+        <div class="go"><a class="store primary js-store-ios" id="yearCta" href="#"><span><b>נסו 30 יום חינם</b></span></a></div>
+      </div>
+      <div class="price">
+        <div class="name">חודשי</div>
+        <div class="amount num">₪29 <small>לחודש</small></div>
+        <ul>
+          <li>כל מה שיש בשנתי</li>
+          <li>גמישות מלאה, חודש אחרי חודש</li>
+          <li>ניהול בזוג, בן או בת הזוג כלולים</li>
+        </ul>
+        <div class="go"><a class="store dark js-store-ios" href="#"><span><b>נסו 30 יום חינם</b></span></a></div>
+      </div>
+    </div>
+    <p class="fine price-note">מנוי שתבטלו בזכות כסף יכול לכסות את המחיר שלו. התובנות באפליקציה מסייעות בארגון המידע ואינן ייעוץ פיננסי.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-title">שאלות לפני שמתחילים</h2></div>
+    <div class="faq">
+      <details><summary>אין לי זמן לרשום כל הוצאה</summary><p>זה בדיוק הרעיון. משפט אחד, הקלטה קצרה או צילום קבלה, וזה רשום. אפשר גם לייבא קובץ עסקאות מהבנק או מחברת האשראי, וכסף יסווג הכל בבת אחת.</p></details>
+      <details><summary>כבר ניסיתי אפליקציות ונטשתי</summary><p>רוב האפליקציות מבקשות הרבה עבודה ומחזירות מעט. בכסף מקבלים תובנה אחרי כל הוצאה ותזכורת יומית עדינה, כך שהערך מגיע מהיום הראשון ולא אחרי חודש.</p></details>
+      <details><summary>האם זה בטוח לתת מידע פיננסי?</summary><p>כל משתמש רואה רק את המידע שלו, אנחנו לא מוכרים מידע, עיבוד AI פועל רק אחרי אישור שלכם, ואפשר למחוק את החשבון ואת כל הנתונים מההגדרות.</p></details>
+      <details><summary>אני לא מבין בכסף. זה בשבילי?</summary><p>כן. הכל בעברית פשוטה, בלי מונחים. העוזר עונה כמו חבר שמבין, והאבחון במסלול 90 הימים מסביר איפה אתם עומדים ומה הצעד הבא.</p></details>
+      <details><summary>זה מחליף יועץ פיננסי?</summary><p>לא. כסף עוזר לארגן ולהבין את המידע שהזנתם. הוא לא נותן ייעוץ פיננסי, השקעות, מס או אשראי.</p></details>
+      <details><summary>אפשר להשתמש בזה עם בן או בת הזוג?</summary><p>כן. כל אחד עם חשבון משלו, ויש מרחב משותף למשק הבית. במנוי בתשלום בן או בת הזוג כלולים בלי תוספת.</p></details>
+      <details><summary>מה קורה אחרי 30 ימי הניסיון?</summary><p>ממשיכים במסלול החינמי, או בוחרים מנוי חודשי או שנתי. הנתונים שלכם נשמרים בכל מקרה.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final night" aria-labelledby="final-title">
+  <span class="glow g1" aria-hidden="true"></span>
+  <span class="glow g2" aria-hidden="true"></span>
+  <span class="glow g3" aria-hidden="true"></span>
+  <span class="grid-lines" aria-hidden="true"></span>
+  <div class="stopper spin" aria-hidden="true"><span><b class="num">₪0</b><small>להתחלה</small></span></div>
+  <div class="wrap split">
+    <div class="final-copy">
+    <h2 id="final-title">החודש הבא יכול<br><span class="gtext">להיגמר אחרת.</span></h2>
+    <p>כל יום בלי תמונה ברורה הוא עוד יום שהכסף הולך בלי שתדעו לאן. הורידו את כסף עכשיו, רשמו את ההוצאה הראשונה במשפט אחד, ותראו את החודש שלכם כבר הערב.</p>
+    <div class="stores">
+      <a class="store primary js-store-ios" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <span><small>הורדה חינם לאייפון</small><b>App Store</b></span>
+      </a>
+      <a class="store ghost js-store-android" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v6M19 10v6M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M8 6.5 6.5 4.5M16 6.5l1.5-2M7 9a5 5 0 0 1 10 0"/></svg>
+        <span><small>התקנה חינם לאנדרואיד</small><b>Android</b></span>
+      </a>
+    </div>
+    <div class="checks"><span>חינם להתחלה</span><span>30 יום פרימיום לניסיון</span><span>מחיקה מלאה בלחיצה</span></div>
+    </div>
+    <figure class="final-photo"><img src="img/family.webp" alt="משפחה ליד שולחן ארוחת בוקר, ההורים מסתכלים יחד בטלפון ומחייכים" loading="lazy" width="1000" height="753"></figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://minty-insight-pro.lovable.app/privacy">מדיניות פרטיות</a>
+      <a href="https://minty-insight-pro.lovable.app/support">תמיכה</a>
+      <a href="https://minty-insight-pro.lovable.app/auth">כניסה מהדפדפן</a>
+    </div>
+    <p>התובנות וההמלצות באפליקציה מסייעות בארגון וניתוח המידע שהזנתם, ואינן ייעוץ פיננסי, השקעות, מס או אשראי מקצועי.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile CTA -->
+<div class="dock" id="dock">
+  <p><b>כסף, חינם להתחלה</b>30 יום פרימיום לניסיון</p>
+  <a class="store primary js-store-ios" href="#"><span><small>אייפון</small><b>App Store</b></span></a>
+  <a class="store ghost js-store-android" href="#"><span><small>אנדרואיד</small><b>Android</b></span></a>
+</div>
+
+</div>
+
+<script>
+/* Store links: update here once the listings are live. */
+const LINKS = {
+  ios: "https://apps.apple.com/app/id6839539372",
+  android: "https://minty-insight-pro.lovable.app/install"
+};
+document.querySelectorAll(".js-store-ios").forEach(a => { a.href = LINKS.ios; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-store-android").forEach(a => { a.href = LINKS.android; a.target = "_blank"; a.rel = "noopener"; });
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Launch offer: real coupon KESEF199 (yearly ₪199), ends 27.12.2026 23:59:59 Israel time. Everything about it disappears after that. */
+(function () {
+  const END = new Date("2026-12-27T23:59:59+02:00").getTime();
+  const OFFER_URL = "https://minty-insight-pro.lovable.app/premium?coupon=KESEF199&plan=yearly";
+  const clocks = document.querySelectorAll(".js-clock");
+  const pad = n => String(n).padStart(2, "0");
+  function end() {
+    document.getElementById("promo").hidden = true;
+    document.getElementById("yearOffer").hidden = true;
+    document.getElementById("yearWas").hidden = true;
+    document.getElementById("yearPrice").textContent = "₪249";
+    document.getElementById("perDay").textContent = "70";
+    document.getElementById("yearFine").textContent = "בערך ₪20.75 לחודש, חיסכון של כ־28% מהחודשי";
+    document.getElementById("yearBadge").textContent = "המשתלם ביותר";
+  }
+  function tick() {
+    const left = END - Date.now();
+    if (left <= 0) { end(); return false; }
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    const html = `<span>${d}<small>ימים</small></span><span>${pad(h)}<small>ש׳</small></span><span>${pad(m)}<small>ד׳</small></span><span>${pad(s)}<small>שנ׳</small></span>`;
+    clocks.forEach(c => { c.innerHTML = html; c.setAttribute("aria-label", `${d} ימים, ${h} שעות ו־${m} דקות`); });
+    return true;
+  }
+  if (!tick()) return;
+  document.getElementById("yearOffer").hidden = false;
+  document.getElementById("yearWas").hidden = false;
+  document.getElementById("yearPrice").textContent = "₪199";
+  document.getElementById("perDay").textContent = "55";
+  document.getElementById("yearFine").textContent = "בערך ₪16.58 לחודש בשנה הראשונה";
+  document.getElementById("yearBadge").textContent = "מחיר השקה";
+  document.querySelectorAll(".js-offer").forEach(a => { a.href = OFFER_URL; a.target = "_blank"; a.rel = "noopener"; });
+  const cta = document.getElementById("yearCta");
+  cta.classList.remove("js-store-ios"); cta.href = OFFER_URL; cta.target = "_blank"; cta.rel = "noopener";
+  cta.querySelector("b").textContent = "לקבלת מחיר ההשקה";
+  const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
+})();
+
+/* Sticky mobile CTA: appears after the hero */
+(function () {
+  const dock = document.getElementById("dock");
+  const hero = document.getElementById("hero");
+  if (!("IntersectionObserver" in window)) { dock.classList.add("show"); return; }
+  new IntersectionObserver(([e]) => dock.classList.toggle("show", !e.isIntersecting), { threshold: 0 }).observe(hero);
+})();
+
+/* Count-up stoppers: final values are in the HTML; animate only when they come into view */
+(function () {
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const els = document.querySelectorAll("[data-count]");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      io.unobserve(target);
+      const to = Number(target.dataset.count), pre = target.dataset.prefix || "", suf = target.dataset.suffix || "";
+      if (to <= 1) { target.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)" }); return; }
+      const t0 = performance.now(), dur = 1100;
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        target.textContent = pre + v + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: .6 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* Hero demo: a sentence turns into a ledger row. Example data only. */
+(function () {
+  const sayEl = document.getElementById("sayText");
+  const rows = document.getElementById("rows");
+  const insight = document.getElementById("insight");
+  const script = [
+    { say: "קפה ומאפה 34 בביט", what: "קפה ומאפה", tag: "אוכל בחוץ", c: "eat", icon: "☕", method: "ביט", amt: "−₪34", kind: "out", tip: "החודש הוצאתם על אוכל בחוץ יותר מהחודש שעבר." },
+    { say: "קיבלתי החזר מס 860 שקל", what: "החזר מס", tag: "הכנסה", c: "income", icon: "💸", method: "העברה", amt: "+₪860", kind: "in", tip: "סך ההכנסות החודש: ₪13,260." },
+    { say: "חשמל 348 בהוראת קבע", what: "חשמל", tag: "בית", c: "home", icon: "💡", method: "הוראת קבע", amt: "−₪348", kind: "out", tip: "חשבון החשמל נמוך ב־₪40 מהחודש שעבר." },
+    { say: "מילאתי דלק ב־320 באשראי", what: "דלק", tag: "רכב", c: "car", icon: "⛽", method: "אשראי", amt: "−₪320", kind: "out", tip: "נשארו לכם ₪260 בתקציב הרכב." },
+    { say: "קניתי בסופר ב־230 שקל באשראי", what: "סופר", tag: "מזון", c: "food", icon: "🛒", method: "אשראי", amt: "−₪230", kind: "out", tip: "נשארו לכם ₪1,270 בתקציב המזון לחודש הזה." }
+  ];
+  if (reduceMotion) return;
+  let i = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function type(text) {
+    sayEl.textContent = "";
+    for (const ch of text) { sayEl.textContent += ch; await wait(48); }
+  }
+  function addRow(s) {
+    const li = document.createElement("li");
+    li.className = "row new";
+    li.innerHTML = '<span class="ico"></span><span class="what"></span><span class="amt num"></span><span class="meta"><span class="tag"></span><span></span><span>היום</span></span>';
+    const ico = li.querySelector(".ico"); ico.textContent = s.icon; ico.dataset.c = s.c;
+    li.querySelector(".what").textContent = s.what;
+    const amt = li.querySelector(".amt"); amt.textContent = s.amt; amt.classList.add(s.kind);
+    const meta = li.querySelectorAll(".meta span");
+    meta[0].textContent = s.tag; meta[0].dataset.c = s.c; meta[1].textContent = s.method;
+    rows.prepend(li);
+    requestAnimationFrame(() => setTimeout(() => li.classList.add("settled"), 400));
+    while (rows.children.length > 3) rows.lastElementChild.remove();
+    insight.textContent = s.tip;
+  }
+  (async function loop() {
+    await wait(2200);
+    while (true) {
+      const s = script[i % script.length]; i++;
+      await type(s.say);
+      await wait(650);
+      addRow(s);
+      await wait(2600);
+    }
+  })();
+})();
+
+/* Savings simulator */
+(function () {
+  const goalIn = document.getElementById("goalName");
+  const save = document.getElementById("save");
+  const fmt = n => "₪" + Math.round(n).toLocaleString("en-US");
+  const parse = v => Number(String(v).replace(/[^\d]/g, "")) || 0;
+  function words(m) {
+    if (m <= 1) return "חודש אחד עד היעד.";
+    if (m < 12) return "חודשים עד היעד, פחות משנה.";
+    const r = Math.round((m / 12) * 2) / 2;
+    const yTxt = r === 1 ? "שנה" : r === 1.5 ? "שנה וחצי" : r === 2 ? "שנתיים" : r === 2.5 ? "שנתיים וחצי" : (Number.isInteger(r) ? r + " שנים" : Math.floor(r) + " שנים וחצי");
+    return "חודשים עד היעד, בערך " + yTxt + ".";
+  }
+  function render() {
+    const goal = parse(goalIn.value);
+    const s = Number(save.value);
+    document.getElementById("saveVal").textContent = fmt(s);
+    const m = goal > 0 ? Math.ceil(goal / s) : 0;
+    document.getElementById("months").textContent = m;
+    document.getElementById("monthsLabel").textContent = goal > 0 ? words(m) : "הזינו סכום יעד.";
+    const year = s * 12;
+    document.getElementById("perYear").textContent = fmt(year);
+    const pct = goal > 0 ? Math.min(100, Math.round(year / goal * 100)) : 0;
+    document.getElementById("yearPct").textContent = pct >= 100 ? "תגיעו ליעד בתוך שנה" : pct + "% מהיעד בשנה הראשונה";
+    document.getElementById("yearBar").style.width = pct + "%";
+  }
+  goalIn.addEventListener("input", () => {
+    const n = parse(goalIn.value);
+    goalIn.value = n ? n.toLocaleString("en-US") : "";
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    render();
+  });
+  save.addEventListener("input", render);
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    goalIn.value = Number(c.dataset.goal).toLocaleString("en-US");
+    render();
+  }));
+  render();
+})();
+</script>
+
+</body>
+</html>
